@@ -83,7 +83,7 @@ export default function Navbar() {
           background:
             lang === "id"
               ? "linear-gradient(#e11d2e 50%, #ffffff 50%)"
-              : "linear-gradient(135deg, #1e3a8a 50%, #dc2626 50%)",
+              : "linear-gradient(90deg, transparent 43%, #c8102e 43%, #c8102e 57%, transparent 57%), linear-gradient(transparent 43%, #c8102e 43%, #c8102e 57%, transparent 57%), #ffffff",
         }}
       />
       {lang.toUpperCase()}
@@ -119,6 +119,7 @@ export default function Navbar() {
                   <li key={s.href}>
                     <Link
                       href={s.href}
+                      onClick={() => setDropdown(false)}
                       className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-cream transition-colors hover:bg-white/[0.07] hover:text-gold"
                     >
                       {s.label}
@@ -140,7 +141,6 @@ export default function Navbar() {
           {langButton}
         </div>
 
-        {/* Mobile toggle */}
         <button
           type="button"
           className="rounded-lg p-2 text-cream lg:hidden"
@@ -174,7 +174,11 @@ export default function Navbar() {
               <ul className="flex flex-col gap-1 pl-3">
                 {sub.map((s) => (
                   <li key={s.href}>
-                    <Link href={s.href} className="block rounded-lg px-4 py-2 text-sm text-cream hover:text-gold">
+                    <Link
+                      href={s.href}
+                      onClick={() => setMobile(false)}
+                      className="block rounded-lg px-4 py-2 text-sm text-cream hover:text-gold"
+                    >
                       {s.label}
                     </Link>
                   </li>
