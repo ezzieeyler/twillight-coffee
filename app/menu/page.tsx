@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense, type ComponentType } from "react";
+export const instant = false;
 import MenuBrowser from "@/components/MenuBrowser";
+
+
 
 export const metadata: Metadata = {
   title: "Menu | Twilight Coffee",
@@ -15,5 +19,13 @@ export default async function MenuPage({
   const value = Array.isArray(kategori) ? kategori[0] : kategori;
   const active = value === "minuman" || value === "makanan" ? value : "semua";
 
-  return <MenuBrowser active={active} />;
+  const MenuBrowserWithActive = MenuBrowser as ComponentType<{
+    active: "semua" | "minuman" | "makanan";
+  }>;
+
+  return (
+      <Suspense fallback={<div className="min-h-svh bg-night" />}>
+        <MenuBrowserWithActive active={active} />;
+      </Suspense>
+  )
 }

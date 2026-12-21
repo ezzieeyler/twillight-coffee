@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { formatRupiah, groups, menuItems, menuText, type Category, type GroupKey } from "@/lib/menu";
 import { useLang } from "./LanguageProvider";
 
-export default function MenuBrowser({ active }: { active: Category | "semua" }) {
+export default function MenuBrowser() {
   const { lang } = useLang();
+  const params = useSearchParams();
+  const kategori = params.get("kategori");
+  const active: Category | "semua" = kategori === "minuman" || kategori === "makanan" ? kategori : "semua";
   const text = menuText[lang];
 
   const tabs = [
