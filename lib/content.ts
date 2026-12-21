@@ -145,8 +145,8 @@ export const content: Record<Lang, typeof id> = { id, en };
 export const menuImages = [
   "/images/menu/Evernight.jpg",
   "/images/menu/Stargazer.jpg",
-  "/images/menu/Velvet Dusk.jpg",
-  "/images/menu/Moonlit Foam.jpg",
+  "/images/menu/Velvet-dusk.jpg",
+  "/images/menu/Moonlit-foam.jpg",
 ];
 
 export const icons= {
