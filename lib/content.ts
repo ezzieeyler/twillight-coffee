@@ -143,10 +143,10 @@ const en: typeof id = {
 export const content: Record<Lang, typeof id> = { id, en };
 
 export const menuImages = [
-  "/images/menu/evernight.jpg",
-  "/images/menu/stargazer.jpg",
-  "/images/menu/velvet-dusk.jpg",
-  "/images/menu/moonlit-foam.jpg",
+  "/images/menu/Evernight.jpg",
+  "/images/menu/Stargazer.jpg",
+  "/images/menu/Velvet Dusk.jpg",
+  "/images/menu/Moonlit Foam.jpg",
 ];
 
 export const icons= {
