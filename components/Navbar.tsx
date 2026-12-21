@@ -61,7 +61,7 @@ export default function Navbar() {
   const links = [
     { href: "/cerita-kami", label: t.nav.story },
     { href: "/lokasi", label: t.nav.locations },
-    { href: "/promo-event", label: t.nav.promo },
+    { href: "/berita-promo", label: t.nav.news },
   ];
 
   const sub = [
