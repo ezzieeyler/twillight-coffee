@@ -15,13 +15,11 @@ const STORAGE_KEY = "twilight-lang";
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("id");
 
-  // Baca preferensi setelah mount supaya HTML server dan client tetap sama.
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "id" || saved === "en") setLang(saved);
     } catch {
-      /* storage tidak tersedia, pakai default */
     }
   }, []);
 
